@@ -3,7 +3,7 @@ package maison.app
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import androidx.security.crypto.MasterKeys
 
 /** Data centers Tuya : le projet de la console iot.tuya.com doit être dans le même. */
 enum class TuyaRegion(val label: String, val url: String) {
@@ -30,9 +30,9 @@ data class AppSettings(
 /** Réglages stockés chiffrés (clé dans le Keystore Android). */
 class SettingsStore(context: Context) {
     private val prefs: SharedPreferences = EncryptedSharedPreferences.create(
-        context,
         "maison_settings",
-        MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
+        MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
+        context,
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
     )
