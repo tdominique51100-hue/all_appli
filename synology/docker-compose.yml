@@ -1,0 +1,12 @@
+# Projet Container Manager : relais vidéo go2rtc (open source, licence MIT).
+# À placer dans /docker/go2rtc sur le NAS, avec go2rtc.yaml à côté.
+services:
+  go2rtc:
+    image: alexxit/go2rtc:latest
+    container_name: go2rtc
+    network_mode: host        # accès direct aux caméras du réseau local + ports 1984 (API) et 8554 (RTSP)
+    restart: unless-stopped
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml
+    environment:
+      - TZ=Europe/Paris
