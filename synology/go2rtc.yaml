@@ -1,0 +1,34 @@
+# Configuration go2rtc — remplace toutes les valeurs EN_MAJUSCULES.
+# Doc complète : https://github.com/AlexxIT/go2rtc
+#
+# L'appli Maison utilise le MÊME utilisateur / mot de passe pour l'API et le RTSP.
+
+api:
+  listen: ":1984"
+  username: "maison"
+  password: "CHOISIS_UN_MOT_DE_PASSE"
+
+rtsp:
+  listen: ":8554"
+  username: "maison"
+  password: "CHOISIS_UN_MOT_DE_PASSE"
+
+# Une caméra = deux flux : <nom> (HD, plein écran) et <nom>_sd (léger, mosaïque).
+# Le nom apparaît tel quel dans l'appli.
+streams:
+  # --- Caméra Tapo n°1 ---
+  # Compte caméra créé dans l'appli Tapo (Paramètres > Paramètres avancés > Compte de la caméra).
+  # stream1 = HD, stream2 = basse définition.
+  Salon: rtsp://COMPTE_CAMERA:MDP_CAMERA@192.168.1.XX:554/stream1
+  Salon_sd: rtsp://COMPTE_CAMERA:MDP_CAMERA@192.168.1.XX:554/stream2
+
+  # --- Caméra Tapo n°2 ---
+  Entree: rtsp://COMPTE_CAMERA:MDP_CAMERA@192.168.1.YY:554/stream1
+  Entree_sd: rtsp://COMPTE_CAMERA:MDP_CAMERA@192.168.1.YY:554/stream2
+
+  # --- Caméra CloudEdge ---
+  # Ne fonctionne que si la caméra accepte ONVIF ou RTSP (voir docs/INSTALLATION.md, étape 3).
+  # Exemple ONVIF (le plus courant) :
+  # Jardin: onvif://admin:MDP_CAMERA@192.168.1.ZZ:8000
+  # Exemple RTSP :
+  # Jardin: rtsp://admin:MDP_CAMERA@192.168.1.ZZ:554/stream0
